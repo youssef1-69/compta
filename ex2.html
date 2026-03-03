@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP - Progiciel de Gestion Intégré</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --secondary: #6c757d;
+            --success: #198754;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animations globales */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #4b8bf4);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: -2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0.5rem 0;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1.2rem;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grilles */
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Cartes */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .card-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-list li {
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card-list i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        /* Tableau */
+        .table-container {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f1f5ff;
+        }
+
+        /* Étapes */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            flex: 1 1 180px;
+            text-align: center;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* Boîte de mise en évidence */
+        .highlight-box {
+            background: linear-gradient(135deg, #e7f1ff, #fff);
+            border-left: 6px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            font-size: 1.1rem;
+        }
+
+        .highlight-box i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        /* Problème/solution */
+        .problem-solution {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+            border-left: 4px solid #dc3545;
+        }
+
+        .problem-solution .problem {
+            color: #dc3545;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-solution .solution {
+            color: var(--success);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .authors {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 1.1rem;
+        }
+
+        .authors i {
+            color: var(--primary);
+            margin: 0 0.3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .nav-list { flex-direction: column; align-items: center; }
+            .nav-item { padding: 0.5rem; }
+            .steps { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <h1>ERP : Progiciel de Gestion Intégré</h1>
+            <p class="subtitle">Intégrer et optimiser les processus d'entreprise pour une performance durable</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#introduction" class="nav-link">Introduction</a></li>
+                <li class="nav-item"><a href="#benefices" class="nav-link">Bénéfices</a></li>
+                <li class="nav-item"><a href="#composants" class="nav-link">Composants</a></li>
+                <li class="nav-item"><a href="#defis" class="nav-link">Défis</a></li>
+                <li class="nav-item"><a href="#mise-en-oeuvre" class="nav-link">Mise en œuvre</a></li>
+                <li class="nav-item"><a href="#conclusion" class="nav-link">Conclusion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Introduction -->
+    <section id="introduction" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Introduction</h2>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center; font-size: 1.2rem;">
+                <p><i class="fas fa-database" style="color: var(--primary); font-size: 3rem; margin-bottom: 1rem;"></i></p>
+                <p>Un <strong>ERP (Enterprise Resource Planning)</strong> est un logiciel intégré qui permet de gérer l'ensemble des processus opérationnels d'une entreprise : achats, production, ventes, finance, RH, etc. Il centralise les données dans une base unique, assurant une cohérence et une visibilité en temps réel.</p>
+                <p>Adopter un ERP, c'est choisir l'efficacité, la collaboration et la compétitivité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bénéfices -->
+    <section id="benefices" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Bénéfices clés</h2>
+            <div class="grid-3">
+                <!-- Carte 1 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 class="card-title">Efficacité opérationnelle</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Automatisation des tâches répétitives</li>
+                        <li><i class="fas fa-check-circle"></i> Processus standardisés</li>
+                        <li><i class="fas fa-check-circle"></i> Réduction des erreurs</li>
+                        <li><i class="fas fa-check-circle"></i> Gains de productivité</li>
+                    </ul>
+                </div>
+                <!-- Carte 2 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="card-title">Intégration des données</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Source unique d'information</li>
+                        <li><i class="fas fa-check-circle"></i> Visibilité en temps réel</li>
+                        <li><i class="fas fa-check-circle"></i> Collaboration entre services</li>
+                        <li><i class="fas fa-check-circle"></i> Reporting fiable</li>
+                    </ul>
+                </div>
+                <!-- Carte 3 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-coins"></i></div>
+                    <h3 class="card-title">Réduction des coûts</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Baisse des coûts opérationnels</li>
+                        <li><i class="fas fa-check-circle"></i> Optimisation des stocks</li>
+                        <li><i class="fas fa-check-circle"></i> Maintenance IT réduite</li>
+                        <li><i class="fas fa-check-circle"></i> Meilleure allocation des ressources</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <i class="fas fa-lightbulb"></i> <strong>Chiffre clé :</strong> Les entreprises utilisant un ERP constatent en moyenne <strong>20 % de réduction des coûts</strong> et <strong>30 % de gain de productivité</strong> (source : Panorama Consulting).
+            </div>
+        </div>
+    </section>
+
+    <!-- Composants -->
+    <section id="composants" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Modules principaux</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Fonctionnalités clés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Finance & Comptabilité</strong></td><td>Grand livre, comptes clients/fournisseurs, trésorerie, reporting financier</td></tr>
+                        <tr><td><strong>Ressources Humaines</strong></td><td>Paie, gestion des talents, recrutement, formation, évaluations</td></tr>
+                        <tr><td><strong>Supply Chain</strong></td><td>Achats, stocks, gestion des commandes, logistique, prévisions</td></tr>
+                        <tr><td><strong>CRM (Relation Client)</strong></td><td>Suivi des ventes, marketing, service client, analyse</td></tr>
+                        <tr><td><strong>Production</strong></td><td>Planification, ordres de fabrication, contrôle qualité, maintenance</td></tr>
+                        <tr><td><strong>Projets</strong></td><td>Gestion de portefeuille, suivi des délais et budgets, ressources</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Défis -->
+    <section id="defis" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Défis d'implantation</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-euro-sign"></i></div>
+                    <h3 class="card-title">Coût élevé</h3>
+                    <p>Licences, consulting, infrastructure : un projet ERP représente un investissement conséquent, surtout pour les PME.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cogs"></i></div>
+                    <h3 class="card-title">Complexité</h3>
+                    <p>Projet long (6 mois à 2 ans) nécessitant une coordination fine et pouvant perturber l'activité courante.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-user-friends"></i></div>
+                    <h3 class="card-title">Résistance au changement</h3>
+                    <p>Les utilisateurs peuvent être réticents à adopter de nouveaux outils ; la conduite du changement est cruciale.</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:1rem;">
+                <div class="problem-solution">
+                    <div class="problem"><i class="fas fa-exclamation-triangle"></i> Risque : Données de mauvaise qualité</div>
+                    <div class="solution"><i class="fas fa-check-circle"></i> Solution : Audit et nettoyage des données avant migration</div>
+                </div>
+                <div class="problem-solution">
+                    <div class="problem"><i class="fas fa-exclamation-triangle"></i> Risque : Délais non respectés</div>
+                    <div class="solution"><i class="fas fa-check-circle"></i> Solution : Phasage et pilotage rigoureux</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mise en œuvre -->
+    <section id="mise-en-oeuvre" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Clés pour réussir</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Objectifs clairs</h4>
+                    <p>Définir les attentes (productivité, ROI, etc.)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Engagement direction</h4>
+                    <p>Soutien visible de la hiérarchie</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Choix adapté</h4>
+                    <p>Sélectionner l'ERP en fonction de la taille et du secteur</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Formation</h4>
+                    <p>Former les utilisateurs en continu</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h4>Déploiement progressif</h4>
+                    <p>Commencer par un pilote, puis étendre</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <i class="fas fa-chart-pie"></i> <strong>À savoir :</strong> 60% des projets ERP connaissent des retards, mais une bonne préparation réduit considérablement les risques.
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Conclusion</h2>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center; font-size: 1.2rem;">
+                <p><i class="fas fa-check-circle" style="color: var(--success); font-size: 3rem; margin-bottom: 1rem;"></i></p>
+                <p>Les ERP sont devenus incontournables pour les entreprises cherchant à rester compétitives. Ils permettent une meilleure coordination, une réduction des coûts et une prise de décision éclairée. Malgré des défis d'implantation, les bénéfices à long terme justifient l'investissement.</p>
+                <p>Avec l'essor du cloud et de l'IA, les ERP évoluent vers plus de flexibilité et d'intelligence, accessibles même aux PME.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page avec les auteurs -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">ERP - Progiciel de Gestion Intégré</p>
+            <p class="footer-text">Concepts clés pour une présentation professionnelle</p>
+            <div class="authors">
+                <i class="fas fa-users"></i> Projet réalisé par :<br>
+                <strong>Souli Youssef</strong> · 
+                <strong>Zouhaier Ben Ameur</strong> · 
+                <strong>Ghassen Alouani</strong>
+            </div>
+            <p class="footer-text" style="margin-top: 1.5rem;">© 2025 - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- Script pour animations au scroll -->
+    <script>
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+</body>
+</html>
